@@ -1,0 +1,12 @@
+project: savantenvs/swftools
+target: swfdump
+
+# swfdump is format-gated: random bytes fail the SWF magic check (FWS/CWS) immediately, so a
+# valid .swf seed is required to reach real parsing code. Canonical two-entry form: server-tar
+# accumulation + the relative per-target path (mayhem-lint: keep-testsuite).
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/swfdump/testsuite
+
+cmds:
+  - cmd: /mayhem/swfdump @@
